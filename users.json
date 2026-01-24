@@ -1,0 +1,26 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Администратор",
+      "lastName": "Системы",
+      "email": "admin@tutorly.ru",
+      "password": "admin123",
+      "phone": "+7 (999) 000-00-00",
+      "role": "admin",
+      "createdAt": "2023-01-01T00:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "name": "Демо",
+      "lastName": "Пользователь",
+      "email": "demo@tutorly.ru",
+      "password": "demopass123",
+      "phone": "+7 (999) 123-45-67",
+      "role": "user",
+      "createdAt": "2023-05-15T10:30:00.000Z",
+      "isActive": true
+    }
+  ]
+}

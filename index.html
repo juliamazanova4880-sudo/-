@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorly - Найди своего идеального репетитора</title>
+    
+    <!-- Подключение внешних ресурсов -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    
+    <!-- Подключаем Vue.js -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/app.js" type="module"></script>
+
+    <script src="js/animations.js"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+    <div id="app">
+        <!-- Шапка сайта -->
+        <header class="header">
+            <div class="container header__container">
+                <!-- Логотип -->
+                <a href="#" class="logo" @click.prevent="scrollToTop">
+                    <i class="fas fa-graduation-cap logo__icon"></i>
+                    <span class="logo__text">Tutorly</span>
+                </a>
+
+                <!-- Основная навигация -->
+                <nav class="nav" :class="{ 'active': mobileMenuOpen }">
+                    <ul class="nav__list">
+                        <!-- Каталог с выпадающим меню -->
+                        <li class="nav__item nav__item--has-dropdown" @mouseenter="openDropdown('catalog')" @mouseleave="closeDropdown('catalog')">
+                            <a href="#catalog" class="nav__link" @click.prevent="toggleMobileDropdown('catalog')">
+                                Каталог
+                                <i class="fas fa-chevron-down nav__dropdown-icon" :class="{ 'rotated': activeDropdown === 'catalog' }"></i>
+                            </a>
+                            <div class="dropdown-menu" :class="{ 'active': activeDropdown === 'catalog' }">
+                                <div class="dropdown-menu__content">
+                                    <div class="dropdown-menu__section">
+                                        <h4 class="dropdown-menu__title">Уровни обучения</h4>
+                                        <a href="#catalog" class="dropdown-menu__link" @click.prevent="setFilter('level', 'oge')">
+                                            <i class="fas fa-graduation-cap"></i>
+                                            Подготовка к ОГЭ
+                                        </a>
+                                        <a href="#catalog" class="dropdown-menu__link" @click.prevent="setFilter('level', 'ege')">
+                                            <i class="fas fa-university"></i>
+                                            Подготовка к ЕГЭ
+                                        </a>
+                                        <a href="#catalog" class="dropdown-menu__link" @click.prevent="setFilter('level', 'school')">
+                                            <i class="fas fa-school"></i>
+                                            Средняя школа
+                                        </a>
+                                    </div>
+                                    <div class="dropdown-menu__section">
+                                        <h4 class="dropdown-menu__title">Популярные предметы</h4>
+                                        <a href="#catalog" class="dropdown-menu__link" @click.prevent="setFilter('subject', 'math')">
+                                            <i class="fas fa-calculator"></i>
+                                            Математика
+                                        </a>
+                                        <a href="#catalog" class="dropdown-menu__link" @click.prevent="setFilter('subject', 'russian')">
+                                            <i class="fas fa-book"></i>
+                                            Русский язык
+                                        </a>
+                                        <a href="#catalog" class="dropdown-menu__link" @click.prevent="setFilter('subject', 'english')">
+                                            <i class="fas fa-language"></i>
+                                            Английский язык
+                                        </a>
+                                        <a href="#catalog" class="dropdown-menu__link" @click.prevent="setFilter('subject', 'physics')">
+                                            <i class="fas fa-atom"></i>
+                                            Физика
+                                        </a>
+                                    </div>
+                                    <div class="dropdown-menu__section">
+                                        <h4 class="dropdown-menu__title">Быстрые ссылки</h4>
+                                        <a href="#catalog" class="dropdown-menu__link" @click.prevent="scrollToSection('catalog')">
+                                            <i class="fas fa-fire"></i>
+                                            Популярные репетиторы
+                                        </a>
+                                        <a href="#reviews" class="dropdown-menu__link" @click.prevent="scrollToSection('reviews')">
+                                            <i class="fas fa-star"></i>
+                                            Отзывы
+                                        </a>
+                                        <a href="#application" class="dropdown-menu__link" @click.prevent="scrollToSection('application')">
+                                            <i class="fas fa-percentage"></i>
+                                            Специальные предложения
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <!-- О нас с выпадающим меню -->
+                        <li class="nav__item nav__item--has-dropdown" @mouseenter="openDropdown('about')" @mouseleave="closeDropdown('about')">
+                            <a href="#about" class="nav__link" @click.prevent="toggleMobileDropdown('about')">
+                                О нас
+                                <i class="fas fa-chevron-down nav__dropdown-icon" :class="{ 'rotated': activeDropdown === 'about' }"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu--about" :class="{ 'active': activeDropdown === 'about' }">
+                                <div class="dropdown-menu__content">
+                                    <a href="#about" class="dropdown-menu__link" @click.prevent="scrollToSection('about')">
+                                        <i class="fas fa-info-circle"></i>
+                                        О компании
+                                    </a>
+                                    <a href="#reviews" class="dropdown-menu__link" @click.prevent="scrollToSection('reviews')">
+                                        <i class="fas fa-comments"></i>
+                                        Отзывы
+                                    </a>
+                                    <a href="#" class="dropdown-menu__link">
+                                        <i class="fas fa-trophy"></i>
+                                        Наши достижения
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <!-- Поддержка с выпадающим меню -->
+                        <li class="nav__item nav__item--has-dropdown" @mouseenter="openDropdown('support')" @mouseleave="closeDropdown('support')">
+                            <a href="#faq" class="nav__link" @click.prevent="toggleMobileDropdown('support')">
+                                Поддержка
+                                <i class="fas fa-chevron-down nav__dropdown-icon" :class="{ 'rotated': activeDropdown === 'support' }"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu--support" :class="{ 'active': activeDropdown === 'support' }">
+                                <div class="dropdown-menu__content">
+                                    <div class="dropdown-menu__section">
+                                        <h4 class="dropdown-menu__title">Помощь</h4>
+                                        <a href="#faq" class="dropdown-menu__link" @click.prevent="scrollToSection('faq')">
+                                            <i class="fas fa-question-circle"></i>
+                                            FAQ - Частые вопросы
+                                        </a>
+                                    </div>
+                                    <div class="dropdown-menu__section">
+                                        <h4 class="dropdown-menu__title">Контакты</h4>
+                                        <a href="tel:+78001234567" class="dropdown-menu__link">
+                                            <i class="fas fa-phone"></i>
+                                            8 (800) 123-45-67
+                                        </a>
+                                        <a href="mailto:support@tutorly.ru" class="dropdown-menu__link">
+                                            <i class="fas fa-envelope"></i>
+                                            support@tutorly.ru
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Навигация по уровням обучения -->
+                <nav class="levels-nav" :class="{ 'active': mobileMenuOpen }">
+                    <ul class="levels-nav__list">
+                        <li class="levels-nav__item"><a href="#catalog" class="levels-nav__link" @click.prevent="setFilter('level', 'oge')">ОГЭ</a></li>
+                        <li class="levels-nav__item"><a href="#catalog" class="levels-nav__link" @click.prevent="setFilter('level', 'ege')">ЕГЭ</a></li>
+                        <li class="levels-nav__item"><a href="#catalog" class="levels-nav__link" @click.prevent="setFilter('level', 'school')">Средняя школа</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Правая часть шапки (корзина и вход) -->
+                <div class="header__right">
+                    <!-- Корзина -->
+                    <button class="cart" @click="openCartModal">
+                        <i class="fas fa-shopping-cart cart__icon" :class="{ 'bounce': cartAnimation }"></i>
+                        <span class="cart__count" :class="{ 'updated': cartUpdateAnimation }">{{ cartTotalItems }}</span>
+                    </button>
+                    
+                    <!-- Аутентификация / Пользователь -->
+                    <div class="auth" v-if="!isLoggedIn && !mobileMenuOpen">
+                        <a href="#" class="auth__link auth__link--login" @click.prevent="openLoginModal">Вход</a>
+                        <a href="#" class="auth__link auth__link--register" @click.prevent="openRegisterModal">Регистрация</a>
+                    </div>
+                    <!-- Меню пользователя (если авторизован) -->
+<div class="user-menu" v-if="isLoggedIn">
+    <div class="user-avatar" :class="{ 'admin-badge': currentUser.role === 'admin' }">
+        {{ currentUser.initials }}
+        <span class="admin-indicator" v-if="currentUser.role === 'admin'">
+            <i class="fas fa-crown"></i>
+        </span>
+    </div>
+    <div class="user-dropdown">
+        <div class="user-dropdown__header" :class="{ 'admin': currentUser.role === 'admin' }">
+            <div class="user-dropdown__name">
+                {{ currentUser.name }} {{ currentUser.lastName }}
+                <span class="user-role" v-if="currentUser.role === 'admin'">(Администратор)</span>
+            </div>
+            <div class="user-dropdown__email">{{ currentUser.email }}</div>
+        </div>
+        <div class="user-dropdown__menu">
+            <a href="#" class="user-dropdown__link" @click.prevent="closeAllModals">
+                <i class="fas fa-user"></i>
+                Профиль
+            </a>
+            <a href="#" class="user-dropdown__link" @click.prevent="closeAllModals">
+                <i class="fas fa-book"></i>
+                Мои занятия
+            </a>
+            
+            <!-- Админские функции -->
+            <a href="#" class="user-dropdown__link admin-only" 
+               v-if="currentUser.role === 'admin'"
+               @click.prevent="openAddTutorModal">
+                <i class="fas fa-user-plus"></i>
+                Добавить репетитора
+            </a>
+            
+            <a href="#" class="user-dropdown__link user-dropdown__link--logout" @click.prevent="logout">
+                <i class="fas fa-sign-out-alt"></i>
+                Выйти
+            </a>
+        </div>
+    </div>
+</div>
+                
+                <!-- Мобильное меню (бургер) -->
+                <button class="burger" @click="toggleMobileMenu" :class="{ 'active': mobileMenuOpen }" aria-label="Открыть меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Модальное окно корзины -->
+        <div class="cart-modal" :class="{ 'active': cartModalOpen }" @click.self="closeCartModal">
+            <div class="cart-modal__overlay"></div>
+            <div class="cart-modal__content">
+                <div class="cart-modal__header">
+                    <h2 class="cart-modal__title">
+                        <i class="fas fa-shopping-cart"></i>
+                        Корзина
+                    </h2>
+                    <button class="cart-modal__close" @click="closeCartModal" aria-label="Закрыть корзину">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="cart-modal__body">
+                    <!-- Список товаров -->
+                    <div class="cart-items">
+                        <!-- Пустая корзина -->
+                        <div class="cart-empty" v-if="cartItems.length === 0">
+                            <i class="fas fa-shopping-basket"></i>
+                            <h3>Корзина пуста</h3>
+                            <p>Добавьте репетитора, чтобы начать обучение</p>
+                            <a href="#catalog" class="btn btn--primary" @click.prevent="closeCartModalAndScrollToCatalog">Перейти в каталог</a>
+                        </div>
+                        
+                        <!-- Товары в корзине -->
+                        <div class="cart-item" v-for="item in cartItems" :key="item.id">
+                            <div class="cart-item__image">
+                                <div style="width: 80px; height: 80px; background: #e0e0e0; border-radius: 8px;"></div>
+                            </div>
+                            <div class="cart-item__info">
+                                <h4 class="cart-item__name">{{ item.name }}</h4>
+                                <p class="cart-item__subject">{{ item.subject }}</p>
+                                <div class="cart-item__price">{{ item.price }} ₽ / урок</div>
+                            </div>
+                            <div class="cart-item__actions">
+                                <div class="cart-item__quantity">
+                                    <button class="cart-item__quantity-btn cart-item__decrease" @click="decreaseQuantity(item.id)">-</button>
+                                    <span class="cart-item__quantity-value">{{ item.quantity }}</span>
+                                    <button class="cart-item__quantity-btn cart-item__increase" @click="increaseQuantity(item.id)">+</button>
+                                </div>
+                                <button class="cart-item__remove" @click="removeFromCart(item.id)" title="Удалить">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Итого (показываем только если есть товары) -->
+                    <div class="cart-summary" v-if="cartItems.length > 0">
+                        <div class="cart-summary__row">
+                            <span>Промежуточный итог:</span>
+                            <span class="cart-subtotal">{{ cartSubtotal }} ₽</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span>Скидка:</span>
+                            <span class="cart-discount">{{ cartDiscount }} ₽</span>
+                        </div>
+                        <div class="cart-summary__row cart-summary__row--total">
+                            <span>Итого:</span>
+                            <span class="cart-total">{{ cartTotal }} ₽</span>
+                        </div>
+                        
+                        <div class="cart-promo">
+                            <input type="text" class="cart-promo__input" v-model="promoCode" placeholder="Промокод">
+                            <button class="btn btn--outline cart-promo__apply" @click="applyPromoCode">Применить</button>
+                        </div>
+                        
+                        <button class="btn btn--primary btn--block cart-checkout" @click="checkout">
+                            <i class="fas fa-lock"></i>
+                            Перейти к оформлению
+                        </button>
+                        
+                        <p class="cart-note">
+                            <i class="fas fa-info-circle"></i>
+                            Оплата происходит безопасно через защищенное соединение
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="cart-modal__footer" v-if="cartItems.length > 0">
+                    <div class="cart-actions">
+                        <button class="btn btn--outline cart-clear" @click="clearCart">
+                            <i class="fas fa-trash"></i>
+                            Очистить корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно входа -->
+        <div class="auth-modal" :class="{ 'active': loginModalOpen }" @click.self="closeLoginModal">
+            <div class="auth-modal__overlay"></div>
+            <div class="auth-modal__content">
+                <div class="auth-modal__header">
+                    <h2 class="auth-modal__title">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Вход в аккаунт
+                    </h2>
+                    <button class="auth-modal__close" @click="closeLoginModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="auth-modal__body">
+                    <form class="auth-form" @submit.prevent="login">
+                        <div class="auth-form__group">
+                            <label for="loginEmail" class="auth-form__label">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <input type="email" id="loginEmail" class="auth-form__input" 
+                                   v-model="loginData.email" 
+                                   :class="{ 'error': loginErrors.email }"
+                                   placeholder="example@mail.com" required>
+                            <div class="auth-form__error" :class="{ 'show': loginErrors.email }">{{ loginErrors.email }}</div>
+                        </div>
+                        
+                        <div class="auth-form__group">
+                            <label for="loginPassword" class="auth-form__label">
+                                <i class="fas fa-lock"></i>
+                                Пароль
+                            </label>
+                            <input type="password" id="loginPassword" class="auth-form__input" 
+                                   v-model="loginData.password"
+                                   :class="{ 'error': loginErrors.password }"
+                                   placeholder="Ваш пароль" required>
+                            <div class="auth-form__error" :class="{ 'show': loginErrors.password }">{{ loginErrors.password }}</div>
+                        </div>
+                        
+                        <div class="auth-form__options">
+                            <label class="auth-form__checkbox">
+                                <input type="checkbox" v-model="loginData.remember">
+                                <span class="checkmark"></span>
+                                <span class="auth-checkbox-text">Запомнить меня</span>
+                            </label>
+                            <a href="#" class="auth-form__link" @click.prevent="showForgotPassword">Забыли пароль?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn btn--primary btn--block auth-form__submit" :disabled="loginLoading">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span v-if="!loginLoading">Войти</span>
+                            <span v-else>Вход...</span>
+                        </button>
+                        
+                        <div class="auth-form__divider">
+                            <span>Или войдите через</span>
+                        </div>
+                        
+                        <div class="auth-form__social">
+                            <button type="button" class="btn btn--social btn--vk" @click="socialLogin('vk')">
+                                <i class="fab fa-vk"></i>
+                                ВКонтакте
+                            </button>
+                            <button type="button" class="btn btn--social btn--google" @click="socialLogin('google')">
+                                <i class="fab fa-google"></i>
+                                Google
+                            </button>
+                        </div>
+                        
+                        <div class="auth-form__footer">
+                            <p>Нет аккаунта? <a href="#" class="auth-form__link" @click.prevent="showRegister">Зарегистрироваться</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно регистрации -->
+        <div class="auth-modal" :class="{ 'active': registerModalOpen }" @click.self="closeRegisterModal">
+            <div class="auth-modal__overlay"></div>
+            <div class="auth-modal__content">
+                <div class="auth-modal__header">
+                    <h2 class="auth-modal__title">
+                        <i class="fas fa-user-plus"></i>
+                        Регистрация
+                    </h2>
+                    <button class="auth-modal__close" @click="closeRegisterModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="auth-modal__body">
+                    <form class="auth-form" @submit.prevent="register">
+                        <div class="form-row">
+                            <div class="auth-form__group">
+                                <label for="registerName" class="auth-form__label">
+                                    <i class="fas fa-user"></i>
+                                    Имя
+                                </label>
+                                <input type="text" id="registerName" class="auth-form__input" 
+                                       v-model="registerData.name"
+                                       :class="{ 'error': registerErrors.name }"
+                                       placeholder="Ваше имя" required>
+                                <div class="auth-form__error" :class="{ 'show': registerErrors.name }">{{ registerErrors.name }}</div>
+                            </div>
+                            
+                            <div class="auth-form__group">
+                                <label for="registerLastName" class="auth-form__label">
+                                    <i class="fas fa-user"></i>
+                                    Фамилия
+                                </label>
+                                <input type="text" id="registerLastName" class="auth-form__input" 
+                                       v-model="registerData.lastName"
+                                       :class="{ 'error': registerErrors.lastName }"
+                                       placeholder="Ваша фамилия" required>
+                                <div class="auth-form__error" :class="{ 'show': registerErrors.lastName }">{{ registerErrors.lastName }}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="auth-form__group">
+                            <label for="registerEmail" class="auth-form__label">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <input type="email" id="registerEmail" class="auth-form__input" 
+                                   v-model="registerData.email"
+                                   :class="{ 'error': registerErrors.email }"
+                                   placeholder="example@mail.com" required>
+                            <div class="auth-form__error" :class="{ 'show': registerErrors.email }">{{ registerErrors.email }}</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="auth-form__group">
+                                <label for="registerPassword" class="auth-form__label">
+                                    <i class="fas fa-lock"></i>
+                                    Пароль
+                                </label>
+                                <input type="password" id="registerPassword" class="auth-form__input" 
+                                       v-model="registerData.password"
+                                       :class="{ 'error': registerErrors.password }"
+                                       placeholder="Не менее 6 символов" required>
+                                <div class="auth-form__error" :class="{ 'show': registerErrors.password }">{{ registerErrors.password }}</div>
+                            </div>
+                            
+                            <div class="auth-form__group">
+                                <label for="registerConfirmPassword" class="auth-form__label">
+                                    <i class="fas fa-lock"></i>
+                                    Повторите пароль
+                                </label>
+                                <input type="password" id="registerConfirmPassword" class="auth-form__input" 
+                                       v-model="registerData.confirmPassword"
+                                       :class="{ 'error': registerErrors.confirmPassword }"
+                                       placeholder="Повторите пароль" required>
+                                <div class="auth-form__error" :class="{ 'show': registerErrors.confirmPassword }">{{ registerErrors.confirmPassword }}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="auth-form__group">
+                            <label for="registerPhone" class="auth-form__label">
+                                <i class="fas fa-phone"></i>
+                                Телефон
+                            </label>
+                            <input type="tel" id="registerPhone" class="auth-form__input" 
+                                   v-model="registerData.phone"
+                                   placeholder="+7 (999) 123-45-67">
+                        </div>
+                        
+                        <div class="auth-form__options">
+                            <label class="auth-form__checkbox">
+                                <input type="checkbox" v-model="registerData.agreeTerms" required>
+                                <span class="checkmark"></span>
+                                <span class="auth-checkbox-text">
+                                    Я согласен с <a href="#">правилами сайта</a> и <a href="#">политикой конфиденциальности</a>
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn--primary btn--block auth-form__submit" :disabled="registerLoading">
+                            <i class="fas fa-user-plus"></i>
+                            <span v-if="!registerLoading">Создать аккаунт</span>
+                            <span v-else>Регистрация...</span>
+                        </button>
+                        
+                        <div class="auth-form__footer">
+                            <p>Уже есть аккаунт? <a href="#" class="auth-form__link" @click.prevent="showLogin">Войти</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно успеха -->
+        <div class="auth-modal" :class="{ 'active': successModalOpen }" @click.self="closeSuccessModal">
+            <div class="auth-modal__overlay"></div>
+            <div class="auth-modal__content auth-modal__content--success">
+                <div class="success-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="success-title">Успешно!</h2>
+                    <p class="success-text">Регистрация завершена. Теперь вы можете войти в свой аккаунт.</p>
+                    <button class="btn btn--primary btn--block" @click="closeSuccessModalAndShowLogin">
+                        Войти
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+<!-- Модальное окно добавления репетитора (для администратора) -->
+<div class="auth-modal" :class="{ 'active': addTutorModalOpen }" @click.self="closeAddTutorModal">
+    <div class="auth-modal__overlay"></div>
+    <div class="auth-modal__content">
+        <div class="auth-modal__header">
+            <h2 class="auth-modal__title">
+                <i class="fas fa-user-plus"></i>
+                Добавить репетитора
+            </h2>
+            <button class="auth-modal__close" @click="closeAddTutorModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="auth-modal__body">
+            <form class="auth-form" @submit.prevent="addTutor">
+                <div class="form-row">
+                    <div class="auth-form__group">
+                        <label for="tutorName" class="auth-form__label">
+                            <i class="fas fa-user"></i>
+                            Имя
+                        </label>
+                        <input type="text" id="tutorName" class="auth-form__input" 
+                               v-model="newTutor.name" required placeholder="Имя репетитора">
+                    </div>
+                    
+                    <div class="auth-form__group">
+                        <label for="tutorSubject" class="auth-form__label">
+                            <i class="fas fa-book"></i>
+                            Предмет
+                        </label>
+                        <select id="tutorSubject" class="auth-form__input" v-model="newTutor.subject" required>
+                            <option value="" disabled selected>Выберите предмет</option>
+                            <option value="math">Математика</option>
+                            <option value="physics">Физика</option>
+                            <option value="english">Английский</option>
+                            <option value="russian">Русский язык</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="auth-form__group">
+                        <label for="tutorLevel" class="auth-form__label">
+                            <i class="fas fa-graduation-cap"></i>
+                            Уровень
+                        </label>
+                        <select id="tutorLevel" class="auth-form__input" v-model="newTutor.level" required>
+                            <option value="" disabled selected>Выберите уровень</option>
+                            <option value="school">Средняя школа</option>
+                            <option value="oge">ОГЭ</option>
+                            <option value="ege">ЕГЭ</option>
+                        </select>
+                    </div>
+                    
+                    <div class="auth-form__group">
+                        <label for="tutorExperience" class="auth-form__label">
+                            <i class="fas fa-briefcase"></i>
+                            Стаж (лет)
+                        </label>
+                        <input type="number" id="tutorExperience" class="auth-form__input" 
+                               v-model="newTutor.experience" min="1" max="50" required placeholder="5">
+                    </div>
+                </div>
+                
+                <div class="auth-form__group">
+                    <label for="tutorDescription" class="auth-form__label">
+                        <i class="fas fa-comment"></i>
+                        Описание
+                    </label>
+                    <textarea id="tutorDescription" class="auth-form__input" 
+                              v-model="newTutor.description" rows="3" required 
+                              placeholder="Краткое описание репетитора"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="auth-form__group">
+                        <label for="tutorPrice" class="auth-form__label">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Цена (₽/урок)
+                        </label>
+                        <input type="number" id="tutorPrice" class="auth-form__input" 
+                               v-model="newTutor.price" min="500" max="10000" required placeholder="1500">
+                    </div>
+                    
+                    <div class="auth-form__group">
+                        <label for="tutorRating" class="auth-form__label">
+                            <i class="fas fa-star"></i>
+                            Рейтинг
+                        </label>
+                        <input type="number" id="tutorRating" class="auth-form__input" 
+                               v-model="newTutor.rating" min="1" max="5" step="0.1" required placeholder="4.5">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="auth-form__group">
+                        <label for="tutorAvatar" class="auth-form__label">
+                            <i class="fas fa-image"></i>
+                            Аватар (URL)
+                        </label>
+                        <input type="url" id="tutorAvatar" class="auth-form__input" 
+                               v-model="newTutor.avatar" placeholder="https://example.com/avatar.jpg">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn--primary btn--block auth-form__submit" :disabled="addTutorLoading">
+                    <i class="fas fa-save"></i>
+                    <span v-if="!addTutorLoading">Добавить репетитора</span>
+                    <span v-else>Добавление...</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+        <!-- Главный баннер (горизонтальный слайдер Swiper) -->
+        <section class="hero">
+            <div class="swiper hero-swiper">
+                <div class="swiper-wrapper">
+<div class="swiper-slide hero-slide">
+    <div class="container">
+        <div class="hero-slide__content">
+            <h1 class="hero-slide__title">Найди идеального репетитора!</h1>
+            <p class="hero-slide__text">Интерактивные уроки с лучшими преподавателями</p>
+            <a href="#catalog" class="btn btn--primary">Выбрать репетитора</a>
+        </div>
+        <div class="hero-slide__image">
+            <img src="images/rep1.jpg" alt="Онлайн урок">
+        </div>
+    </div>
+</div>
+
+ <!-- Слайд 2 -->
+            <div class="swiper-slide hero-slide">
+                <div class="container">
+                    <div class="hero-slide__content">
+                        <h1 class="hero-slide__title">Летняя акция -30% на подготовку к экзаменам</h1>
+                        <p class="hero-slide__text">Скидка на все предметы для ОГЭ и ЕГЭ до конца месяца</p>
+                        <a href="#catalog" class="btn btn--primary" @click.prevent="scrollToSection('catalog')">Посмотреть акции</a>
+                    </div>
+                    <div class="hero-slide__image">
+                        <img src="images/rep2.jpg" alt="Акция">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слайд 3 -->
+            <div class="swiper-slide hero-slide">
+                <div class="container">
+                    <div class="hero-slide__content">
+                        <h1 class="hero-slide__title">Пробный урок бесплатно!</h1>
+                        <p class="hero-slide__text">Оцените формат и методику перед покупкой курса</p>
+                        <a href="#application" class="btn btn--primary" @click.prevent="scrollToSection('application')">Записаться на пробный</a>
+                    </div>
+                    <div class="hero-slide__image">
+                        <img src="images/rep3.jpg" alt="Пробный урок">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                
+                <!-- Только точки пагинации (без кнопок навигации) -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- Секция "О нас" -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают Tutorly?</h2>
+                <div class="about__grid">
+                    <div class="feature-card" v-for="feature in features" :key="feature.id">
+                        <div class="feature-card__icon">
+                            <i :class="feature.icon"></i>
+                        </div>
+                        <h3 class="feature-card__title">{{ feature.title }}</h3>
+                        <p class="feature-card__text">{{ feature.text }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <!-- Секция "Каталог репетиторов" -->
+<section class="catalog" id="catalog">
+    <div class="container">
+        <h2 class="section-title">Наши репетиторы</h2>
+        
+        <!-- Фильтры: предмет и направление -->
+        <div class="catalog-filters">
+            <div class="filter-group">
+                <h3 class="filter-group__title">Предмет:</h3>
+                <div class="filter-buttons subject-filter">
+                    <button class="filter-btn" 
+                            v-for="subject in subjects" 
+                            :key="subject.value"
+                            :class="{ 'active': filters.subject === subject.value }"
+                            @click="setFilter('subject', subject.value)">
+                        {{ subject.label }}
+                    </button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3 class="filter-group__title">Направление:</h3>
+                <div class="filter-buttons level-filter">
+                    <button class="filter-btn" 
+                            v-for="level in levels" 
+                            :key="level.value"
+                            :class="{ 'active': filters.level === level.value }"
+                            @click="setFilter('level', level.value)">
+                        {{ level.label }}
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Счетчик результатов -->
+            <div class="results-counter">
+                Найдено: <span class="counter-value">{{ filteredTutors.length }}</span> репетиторов
+                <span v-if="isLoadingTutors" class="loading-indicator">
+                    <i class="fas fa-spinner fa-spin"></i> Загрузка...
+                </span>
+            </div>
+        </div>
+        
+
+<!-- Блок управления для администратора -->
+<div class="admin-controls" v-if="currentUser.role === 'admin'">
+    <div>
+        <h3><i class="fas fa-crown"></i> Режим администратора</h3>
+        <p>Вы можете добавлять и удалять репетиторов</p>
+    </div>
+    <button class="btn btn--primary" @click="openAddTutorModal">
+        <i class="fas fa-user-plus"></i> Добавить репетитора
+    </button>
+</div>
+        <!-- Сетка репетиторов -->
+        <div class="catalog__grid">
+            <!-- Карточки репетиторов -->
+            <div class="tutor-card" v-for="tutor in filteredTutors" :key="tutor.id">
+                <div class="tutor-card__header">
+                    <div class="tutor-card__img" :style="{ 
+                        backgroundImage: `url(${tutor.avatar || 'https://via.placeholder.com/320x220'})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center'
+                    }"></div>
+                    <div class="tutor-card__badge">
+                        <span class="badge" :class="`badge--${tutor.level}`">{{ getLevelLabel(tutor.level) }}</span>
+                        <span class="badge" :class="`badge--${tutor.subject}`">{{ getSubjectLabel(tutor.subject) }}</span>
+                    </div>
+                </div>
+                <div class="tutor-card__body">
+                    <div class="tutor-card__rating">
+                        <i class="fas fa-star"></i>
+                        <span>{{ tutor.rating }}</span>
+                        <span class="rating-count">({{ tutor.reviews }} отзывов)</span>
+                    </div>
+                    <h3 class="tutor-card__name">{{ tutor.name }}</h3>
+                    <p class="tutor-card__exp">Стаж: {{ tutor.experience }} лет</p>
+                    <p class="tutor-card__desc">{{ tutor.description }}</p>
+                    <div class="tutor-card__stats">
+                        <div class="stat">
+                            <i class="fas fa-users"></i>
+                            <span>{{ tutor.students }} учеников</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-percentage"></i>
+                            <span>{{ tutor.successRate }}% успеха</span>
+                        </div>
+                    </div>
+                    <div class="tutor-card__footer">
+    <div class="price">{{ tutor.price.toLocaleString() }} ₽ / урок</div>
+    <div class="tutor-actions">
+        <button class="btn btn--primary" 
+                @click="addToCart(tutor)"
+                :disabled="isInCart(tutor.id)"
+                :class="{ 'added': isInCart(tutor.id) }">
+            <i class="fas" :class="isInCart(tutor.id) ? 'fa-check' : 'fa-cart-plus'"></i>
+            {{ isInCart(tutor.id) ? 'В корзине' : 'Записаться' }}
+        </button>
+        
+        <!-- Кнопка удаления для администратора -->
+        <button class="btn btn--danger btn--small" 
+                v-if="currentUser.role === 'admin'"
+                @click="confirmDeleteTutor(tutor)"
+                title="Удалить репетитора">
+            <i class="fas fa-trash"></i>
+        </button>
+    </div>
+</div>
+            </div>
+            
+            <!-- Сообщение "Ничего не найдено" -->
+            <div class="no-results-message" v-if="filteredTutors.length === 0 && !isLoadingTutors">
+                <div class="no-results-content">
+                    <i class="fas fa-search"></i>
+                    <h3>Репетиторы не найдены</h3>
+                    <p>Попробуйте изменить параметры фильтрации</p>
+                    <button class="btn btn--primary" @click="resetFilters">
+                        <i class="fas fa-redo"></i>
+                        Сбросить фильтры
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Индикатор загрузки -->
+            <div class="loading-overlay" v-if="isLoadingTutors">
+                <div class="spinner">
+                    <i class="fas fa-spinner fa-spin fa-3x"></i>
+                    <p>Загружаем репетиторов...</p>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+</section>
+        <!-- Секция "Отзывы" -->
+        <section class="reviews" id="reviews">
+            <div class="container">
+                <h2 class="section-title">Отзывы учеников</h2>
+                <div class="reviews__grid">
+                    <div class="review-card" v-for="review in reviews" :key="review.id">
+                        <div class="review-card__header">
+                            <div class="review-card__avatar">
+    <img :src="review.avatar || 'https://via.placeholder.com/60x60'" :alt="review.name">
+</div>
+                            <div class="review-card__info">
+                                <h4 class="review-card__name">{{ review.name }}</h4>
+                                <p class="review-card__subject">{{ review.subject }}</p>
+                            </div>
+                        </div>
+                        <div class="review-card__body">
+                            <p class="review-card__text">"{{ review.text }}"</p>
+                            <div class="review-card__rating">
+                                <i class="fas fa-star" v-for="star in 5" :key="star" :class="{ 'active': star <= review.rating }"></i>
+                            </div>
+                            <div class="review-card__date">{{ review.date }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Частые вопросы" -->
+        <section class="faq" id="faq">
+            <div class="container">
+                <h2 class="section-title">Часто задаваемые вопросы</h2>
+                <div class="faq__list">
+                    <div class="faq-item" v-for="(faq, index) in faqs" :key="index" :class="{ 'active': activeFaq === index }">
+                        <div class="faq-item__header" @click="toggleFaq(index)">
+                            <h3 class="faq-item__question">{{ faq.question }}</h3>
+                            <button class="faq-item__toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="faq-item__body">
+                            <div class="faq-item__answer" v-html="faq.answer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Заявка на урок" -->
+        <section class="application" id="application">
+            <div class="container">
+                <div class="application__content">
+                    <h2 class="section-title section-title--light">Не нашли подходящего репетитора?</h2>
+                    <p class="application__text">Оставьте заявку, и мы подберём для вас идеального преподавателя в течение 24 часов</p>
+                    <form class="application-form" @submit.prevent="submitApplication">
+                        <div class="form-row">
+                            <input type="text" class="application-form__input" v-model="application.name" placeholder="Ваше имя" required>
+                            <input type="tel" class="application-form__input" v-model="application.phone" placeholder="Телефон" required>
+                        </div>
+                        <input type="email" class="application-form__input" v-model="application.email" placeholder="E-mail">
+                        <select class="application-form__select" v-model="application.subject">
+                            <option value="" disabled selected>Выберите предмет</option>
+                            <option v-for="subject in subjects" :key="subject.value" :value="subject.value">{{ subject.label }}</option>
+                        </select>
+                        <select class="application-form__select" v-model="application.level">
+                            <option value="" disabled selected>Выберите направление</option>
+                            <option v-for="level in levels" :key="level.value" :value="level.value">{{ level.label }}</option>
+                        </select>
+                        <textarea class="application-form__textarea" v-model="application.comment" placeholder="Комментарий или пожелания"></textarea>
+                        <button type="submit" class="btn btn--primary btn--block" :disabled="applicationLoading">
+                            <span v-if="!applicationLoading">Оставить заявку</span>
+                            <span v-else>Отправка...</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Подвал сайта -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__col">
+                        <a href="#" class="logo logo--footer" @click.prevent="scrollToTop">
+                            <i class="fas fa-graduation-cap logo__icon"></i>
+                            <span class="logo__text">Tutorly</span>
+                        </a>
+                        <p class="footer__about">Онлайн-платформа для поиска и подбора репетиторов. Помогаем в обучении с 2020 года.</p>
+                        <div class="footer__social">
+                            <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer__col">
+                        <h3 class="footer__title">Разделы</h3>
+                        <ul class="footer__list">
+                            <li><a href="#catalog" @click.prevent="scrollToSection('catalog')">Каталог репетиторов</a></li>
+                            <li><a href="#about" @click.prevent="scrollToSection('about')">О нас</a></li>
+                            <li><a href="#faq" @click.prevent="scrollToSection('faq')">FAQ</a></li>
+                            <li><a href="#reviews" @click.prevent="scrollToSection('reviews')">Отзывы</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h3 class="footer__title">Направления</h3>
+                        <ul class="footer__list">
+                            <li><a href="#catalog" @click.prevent="setFilter('level', 'oge')">ОГЭ</a></li>
+                            <li><a href="#catalog" @click.prevent="setFilter('level', 'ege')">ЕГЭ</a></li>
+                            <li><a href="#catalog" @click.prevent="setFilter('level', 'school')">Средняя школа</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h3 class="footer__title">Контакты</h3>
+                        <ul class="footer__list">
+                            <li><a href="tel:+78001234567"><i class="fas fa-phone"></i> 8 (800) 123-45-67</a></li>
+                            <li><a href="mailto:info@tutorly.ru"><i class="fas fa-envelope"></i> info@tutorly.ru</a></li>
+                            <li><i class="fas fa-clock"></i> Пн-Вс: 9:00-21:00</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2023 Tutorly. Все права защищены.</p>
+                    <div class="footer__links">
+                        <a href="#">Политика конфиденциальности</a>
+                        <a href="#">Договор-оферта</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Кнопка "Наверх" -->
+        <button class="scroll-top" 
+                :class="{ 'visible': showScrollTop, 'pulse': showScrollTop && !isScrolling }" 
+                @click="scrollToTop"
+                aria-label="Прокрутить наверх" 
+                title="Наверх">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+
+        <!-- Уведомление -->
+        <div class="notification" 
+             :class="{ 
+                 'notification--success': notification.type === 'success',
+                 'notification--error': notification.type === 'error',
+                 'notification--warning': notification.type === 'warning',
+                 'hiding': notification.hiding
+             }" 
+             v-if="notification.show" 
+             @mouseenter="pauseNotification" 
+             @mouseleave="resumeNotification">
+            <div class="notification__content" :class="'notification__content--' + notification.type">
+                <div class="notification__icon">
+                    <i :class="notification.icon"></i>
+                </div>
+                <div class="notification__text">{{ notification.message }}</div>
+                <button class="notification__close" @click="hideNotification">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    
+   <script src="js/app.js"></script>
+   <script>
+    // Монтируем приложение Vue
+        app.mount('#app');
+    </script>
+    <script src="js/animations.js"></script>
+
+</body>
+</html>
+
+
